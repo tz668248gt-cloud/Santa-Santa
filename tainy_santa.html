@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта 🎅</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;
+  padding:24px;background:#f4efe8;color:#342d27;font-family:Arial,sans-serif}
+  main{width:min(100%,420px);padding:34px 26px;background:#fffdf9;border:1px solid #e8ded1;
+  border-radius:22px;text-align:center;box-shadow:0 12px 35px #49351b12}
+  .hat{font-size:42px} h1{font-size:25px;margin:12px 0} p{line-height:1.5;color:#71665c}
+  #name{font-size:27px;font-weight:700;margin:24px 0;color:#8d3f32}
+  small{color:#95897e}
+</style>
+</head>
+<body>
+<main>
+  <div class="hat">🎅</div>
+  <h1>Тайный Санта</h1>
+  <p>Твой подопечный в этом году:</p>
+  <div id="name">Открываем секрет…</div>
+  <small>Никому не показывай эту ссылку 🤫</small>
+</main>
+<script>
+  // Имя хранится в части ссылки после # и не отправляется на сервер.
+  const encoded = location.hash.slice(1);
+  const output = document.getElementById('name');
+  try {
+    const value = decodeURIComponent(escape(atob(encoded)));
+    if (!value || value.length > 80) throw new Error('invalid');
+    output.textContent = value;
+  } catch {
+    output.textContent = 'Ссылка недействительна';
+  }
+</script>
+</body>
+</html>
